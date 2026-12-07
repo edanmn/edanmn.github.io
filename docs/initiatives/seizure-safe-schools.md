@@ -78,7 +78,7 @@ Look up any district in [Find Your District](../find-your-district/index.md).
 | Measure | Value |
 |---|---|
 | Districts audited | 329 of 329 |
-| Charter schools audited | 0 of 181 (not yet started) |
+| Operating charter schools checked | 169 of 169 (13 post a seizure plan, 29 mention seizures) |
 | Districts with a findable seizure plan | 98 (29.8%) |
 | Districts emailed | 147 (June 18 to September 16, 2026) |
 | Districts that replied | 18 |
@@ -93,6 +93,14 @@ epilepsy. It is the closest published proxy for how many students in no-plan dis
 a health condition serious enough to need an individualized education plan. The ten districts
 with the largest counts are all large and in the lowest nurse-staffing risk tier, so a single
 posted plan in one of them would reach more students than many small districts combined.
+
+## Nurses and posted plans
+
+Districts with a licensed school nurse on staff are about twice as likely to post a seizure plan. Of the 185 regular districts that reported licensed school nurse FTE for 2025-26, 72 (39 percent) post a seizure-specific plan. Of the 144 that reported none, 26 (18 percent) do.
+
+Size explains much of the gap. Among districts with 1,000 or more students, 132 of 149 have a licensed school nurse. Among districts under 500 students, 14 of 82 do. Statewide, districts reported 513 licensed school nurse FTE in 2025-26, up from 495 in 2021-22.
+
+*Minnesota Department of Education and the Professional Educator Licensing and Standards Board, staff assignment records (STAR), fiscal years 2022 to 2026, received December 4, 2026. A fiscal year is the second year of a school year, so fiscal 2026 is 2025-26. A district with no licensed school nurse assignment in the file is counted as having none. Seizure plan status is from our audit of district websites.*
 
 ## What a district told us
 

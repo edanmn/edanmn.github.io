@@ -129,6 +129,10 @@ levetiracetam, oxcarbazepine, perampanel, phenobarbital, phenytoin, topiramate, 
 and zonisamide. "Months over $25" is the share of months with a fill in which the patient paid
 more than $25 per 30-day supply. Most self-insured (ERISA) plans are not included.*
 
+The state's own employee health plan sits above the proposed cap. The State Employee Group Insurance Program (SEGIP), which covers about 133,000 members, charges $30 a month for a preferred antiseizure drug and $55 for a non-preferred one. Minnesota Management and Budget estimated that bringing those copays down to $25 would cost $0.02 per member per month, or about $12,000 in the first six months of fiscal 2027. The state estimate assumed an effective date of January 1, 2027.
+
+*Minnesota Management and Budget, response to Commerce on cost-sharing limitations for epilepsy medications and supplies, December 2025, released to EDAN on November 20, 2026 under the Data Practices Act.*
+
 Sources: Minnesota Department of Health (All Payer Claims Database and prescription drug price
 transparency reports); CMS National Average Drug Acquisition Cost; FDA Orange Book; 2026 plan
 benefit summaries and formularies from HealthPartners, Medica, UCare and Blue Plus (Blue Cross and Blue Shield of Minnesota); plan enrollment from the CMS rate review file for 2026.
