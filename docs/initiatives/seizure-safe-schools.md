@@ -39,6 +39,27 @@ have epilepsy, and no Minnesota law requires their school to have a seizure plan
 The full method, the charts, the county map and the reliability check are in
 [The Audit: Mapping the Gaps](../chapters/05-the-data-case-study/index.md).
 
+## What a statewide rule would reach
+
+| Measure | Count |
+|---|---:|
+| District elementary, middle and secondary school sites | 1,469 |
+| of those, in districts that post no seizure plan | 767 (52%) |
+| Charter school sites | 269 |
+| Nonpublic schools | 468 |
+| All school sites | 2,206 |
+| Public school teachers, full-time equivalent, 2023-24 | 58,238 |
+| All public school staff, full-time equivalent, 2023-24 | 128,824 |
+
+The law asks for a named, trained person at each school site, so sites are the unit to count.
+Counts for each House and Senate district are on
+[Legislative District](../legislative-districts/index.md). A district that posts no plan can
+still have plans on file.
+
+*Sites: Minnesota Department of Education, School Program Locations, 2025-26. Staff: National
+Center for Education Statistics, Common Core of Data, 2023-24. Nonpublic sites differ by one
+from the 467 schools in the Department's 2024-25 enrollment count above.*
+
 ## What we are doing this year
 - Contacting every no-plan district, in order of need, with a free drop-in packet: a seizure
   action plan template with links to the Epilepsy Foundation of Minnesota's Spanish, Hmong and

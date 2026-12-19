@@ -1,8 +1,8 @@
 /* ==========================================================================
-   demo-cap.js: what a $25 monthly cap would change, for the twelve most-enrolled Minnesota individual plans
+   demo-cap.js: what a $25 monthly cap would change, for nine of the most-enrolled Minnesota individual plans
    and the twenty seizure medicines most prescribed to commercially insured
    Minnesotans (plus five costly brands). Data is window.DATA, written by build_demos.py
-   from each carrier's 2026 benefit summary and drug list.
+   from each carrier's 2027 benefit summary and drug list.
 
    Every plan and medicine pairing lands in one of four groups:
      lower  the cap lowers what the member pays
@@ -28,9 +28,9 @@
     jan: { label: "January", sub: "before the deductible is met", text: "in January, before the deductible is met" },
     mid: { label: "Mid-year", sub: "after the deductible is met", text: "at mid-year, after the deductible is met" },
   };
-  const SOURCE = "Each carrier's 2026 Summary of Benefits and Coverage and drug list; prices from the CMS National Average Drug Acquisition Cost survey and Minnesota Medicaid; ranking from the Minnesota All Payer Claims Database public use file, " + D.rank_year;
+  const SOURCE = "Each carrier's 2027 Summary of Benefits and Coverage and drug list; prices from the CMS National Average Drug Acquisition Cost survey and Minnesota Medicaid; ranking from the Minnesota All Payer Claims Database public use file, " + D.rank_year;
   const TOTAL = D.plans.length * D.drugs.length;
-  const NPLANS = { 8: "eight", 12: "twelve", 16: "sixteen" }[D.plans.length] || String(D.plans.length);
+  const NPLANS = { 8: "eight", 9: "nine", 12: "twelve", 16: "sixteen" }[D.plans.length] || String(D.plans.length);
   const each = (d) => d.fill ? "a fill" : "a month";
 
   let drug = D.drugs.some(d => d.id === get("drug")) ? get("drug") : D.drugs[0].id;
@@ -196,7 +196,7 @@
     fig.replaceChildren();
     fig.append(h("h1", "", "What would a $25 cap change?"));
     fig.append(h("p", "lede", "Two 2026 bills would have capped what a commercially insured Minnesotan pays for a seizure medicine at $25 a month. " +
-      "We read the " + D.year + " benefit summary and drug list of " + NPLANS + " Minnesota plans, the three with the most members at each of the four largest individual-market carriers, and worked out what the twenty most prescribed seizure medicines, and five costly brands, cost a member today and what they would cost with the cap."));
+      "We read the " + D.year + " benefit summary and drug list of " + NPLANS + " Minnesota plans, the three with the most members at each of the three largest individual-market carriers, and worked out what the twenty most prescribed seizure medicines, and five costly brands, cost a member today and what they would cost with the cap."));
     picker(fig);
     planPicker(fig);
     seg(fig, "Point in the plan year", Object.keys(PHASE).map(k => ({ id: k, label: PHASE[k].label, sub: PHASE[k].sub })), phase, (id) => { phase = id; set({ when: phase }); render(); });
@@ -223,9 +223,9 @@
       "One product stands for each medicine: a common strength at a dose from its FDA label, in the generic form where one exists. Other strengths, forms and brands of the same medicine can sit on a different tier. Valtoco and Nayzilam are rescue medicines, priced as one carton and not as a month's supply.",
       "Every plan here is a real " + D.year + " plan. Its deductible, copays and coinsurance are read from the plan's own Summary of Benefits and Coverage, and every tier from the carrier's own drug list. No more than three plans are shown for any carrier. Minnesota's state employee plan is left out because its drug tiers sit behind a member login.",
       "Where a medicine's price is lower than the plan's copay, the price is shown. Minnesota law (Minn. Stat. 62W.12) bars a carrier from charging more at the pharmacy than the lesser of the copay, the plan's allowed amount and the cash price.",
-      "These are " + D.year + " plans. UCare's individual plans end with " + D.year + ", and most 2027 plan documents were not published when this was built.",
+      "These are " + D.year + " plans. UCare's individual plans end after 2026, so no UCare plan is shown. Drug lists were downloaded on December 19, 2026, and can change during the year.",
       "Carriers do not publish what they pay for a drug, so prices come from outside the plan documents and are a floor. For most medicines we used what pharmacies pay for the drug (CMS National Average Drug Acquisition Cost, third quarter 2026). Epidiolex, Fintepla, Diacomit and Sabril are outside that survey, so each is priced at the average Minnesota Medicaid payment per prescription in 2025, before rebates. A plan's own price is usually higher, which makes coinsurance, and the saving from a cap, larger than shown.",
-      "The plans are the three with the most members at each of HealthPartners, UCare, Medica and Blue Plus, the Blue Cross and Blue Shield of Minnesota company that sells its individual plans. Member counts are each carrier's own, from the federal rate review file for " + D.year + ": the number enrolled in the plan when the carrier filed its " + D.year + " rates, so they describe membership in the year before. The twelve plans held " + D.enrolled.toLocaleString("en-US") + " of the " + D.market.toLocaleString("en-US") + " people in Minnesota's individual market, about " + Math.round(100 * D.enrolled / D.market) + " percent, and the four carriers held 99 percent. Five of the twelve are health savings account plans, where the member pays the full price until the deductible is met. Two pairs of plans differ only in their provider network, so their drug costs match. Quartz, the fifth carrier, had under one percent of the market and does not list its plan summaries. Drug lists are dated October 2026. Self-insured employer plans are outside state insurance law and would not be covered by the cap.",
+      "The plans are the three with the most members at each of HealthPartners, Medica and Blue Plus, the Blue Cross and Blue Shield of Minnesota company that sells its individual plans. Member counts are each carrier's own, from the federal rate review file for " + D.year + ", so they describe membership in 2026. The nine plans held " + D.enrolled.toLocaleString("en-US") + " of the " + D.market.toLocaleString("en-US") + " members in that file, about " + Math.round(100 * D.enrolled / D.market) + " percent. The file does not count people who were in UCare plans. Five of the nine are health savings account plans. The calculation treats the cap as waiting for the deductible on those. Two pairs of plans differ only in their provider network, so their drug costs match. Quartz had under one percent of the members in the file and Aspirus is new for 2027; neither is priced. Self-insured employer plans are outside state insurance law and would not be covered by the cap.",
       "The bills were HF 3652 and SF 3786, which would have added epilepsy to Minn. Stat. 62Q.481. They did not pass in 2026. This page shows what the plan documents say; what one family pays depends on its own plan, dose and pharmacy.",
     ].forEach(t => foot.append(h("p", "", t)));
     fig.append(foot);

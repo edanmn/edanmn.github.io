@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 SIMS = os.path.join(HERE, "docs", "sims")
 LOOKUP = os.path.join(HERE, "docs", "find-your-district", "district_lookup.html")
-VERSION = "2026-10-11c"
+VERSION = "2026-12-19"
 
 SHELL = """<!doctype html>
 <html lang="en" data-autoheight><head><meta charset="utf-8">
@@ -51,7 +51,7 @@ def write(folder, title, script, data):
 
 
 # ---------------------------------------------------------------------------
-# 1. The $25 cap: twelve plans, the twenty most-prescribed medicines and five brands, two points in the year
+# 1. The $25 cap: nine 2027 plans, the twenty most-prescribed medicines and five brands, two points in the year
 # ---------------------------------------------------------------------------
 # id (kept short, it goes in the page address), name shown, what kind of product it is.
 DRUGS = {
@@ -111,7 +111,7 @@ def no_paths(text):
 
 
 def build_cap():
-    src = rows("mn_plan_cost_sharing.csv")
+    src = rows("mn_plan_cost_sharing_2027.csv")
     plans, drugs, cells, seen = [], [], {}, {}
     for r in src:
         pid = seen.get(r["plan"])
@@ -146,7 +146,7 @@ def build_cap():
             "note": r["cap_note"], "st": cap_status(r),
         }
     drugs.sort(key=lambda d: d["rank"] or 99)
-    assert len(plans) == 12 and len(drugs) == 25 and len(cells) == 300
+    assert len(plans) == 9 and len(drugs) == 25 and len(cells) == 225
     per_carrier = {}
     for p in plans:
         per_carrier[p["carrier"]] = per_carrier.get(p["carrier"], 0) + 1
@@ -160,9 +160,9 @@ def build_cap():
     assert [d["rank"] for d in drugs] == list(range(1, 21)) + [None] * 5
     rank_year = {r["commercial_rx_year"] for r in src if r["commercial_rx_year"]}
     assert rank_year == {"2022"}
-    write("cap-calculator", "What would a $25 cap change? Twelve Minnesota plans, twenty-five seizure medicines",
-          "demo-cap.js", {"plans": plans, "drugs": drugs, "cells": cells, "year": 2026, "rank_year": 2022,
-           "enrolled": sum(p["enr"] for p in plans), "market": 206382})
+    write("cap-calculator", "What would a $25 cap change? Nine Minnesota plans, twenty-five seizure medicines",
+          "demo-cap.js", {"plans": plans, "drugs": drugs, "cells": cells, "year": 2027, "rank_year": 2022,
+           "enrolled": sum(p["enr"] for p in plans), "market": 169521})
 
 
 # ---------------------------------------------------------------------------

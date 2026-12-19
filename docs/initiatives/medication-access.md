@@ -1,6 +1,6 @@
 # Medication access
 
-Status: data published September 2026.
+Status: data published September 2026, updated December 2026.
 
 ## The gap
 For most conditions a missed dose is a nuisance. For epilepsy, going without medicine for a
@@ -21,23 +21,23 @@ Minnesota lost 13 percent of its community pharmacies from 2009 to 2024, and abo
 residents now lives in an area with low or limited pharmacy access.
 
 ## What the data shows
-We pulled Minnesota Medicaid antiseizure prescriptions from 2019 through early 2026 from the
-federal State Drug Utilization Data. CMS hides any cell under 11 prescriptions, so the totals
+We pulled Minnesota Medicaid antiseizure prescriptions from 2019 through June 2026 from the
+federal State Drug Utilization Data. CMS also revises earlier quarters, so totals can move a little between pulls. CMS hides any cell under 11 prescriptions, so the totals
 run slightly low, and gabapentin, pregabalin and clonazepam are left out because most of their
 use is for other conditions. The 2026 figures cover only part of the year.
 
-<iframe src="../../charts/medicaid_rx_trend.html" class="microsim" width="100%" height="470" title="Minnesota Medicaid antiseizure prescriptions by drug, 2019 to early 2026" loading="lazy"></iframe>
+<iframe src="../../charts/medicaid_rx_trend.html" class="microsim" width="100%" height="470" title="Minnesota Medicaid antiseizure prescriptions by drug, 2019 to June 2026" loading="lazy"></iframe>
 
-<iframe src="../../charts/medicaid_spending_trend.html" class="microsim" width="100%" height="400" title="Total Medicaid spending on antiseizure medicines by year, 2019 to early 2026" loading="lazy"></iframe>
+<iframe src="../../charts/medicaid_spending_trend.html" class="microsim" width="100%" height="400" title="Total Medicaid spending on antiseizure medicines by year, 2019 to June 2026" loading="lazy"></iframe>
 
 | 2025 | Value |
 |---|---|
-| Antiseizure prescriptions paid by Minnesota Medicaid | about 335,000 |
+| Antiseizure prescriptions paid by Minnesota Medicaid | about 332,000 |
 | Total reimbursed | $44 million |
 | Average cost, lamotrigine (most common) | $24 per prescription |
-| Average cost, nasal diazepam (Valtoco) | $1,444 |
-| Average cost, cannabidiol (Epidiolex) | $3,739 |
-| Average cost, vigabatrin | $13,724 |
+| Average cost, nasal diazepam (Valtoco) | $1,447 |
+| Average cost, cannabidiol (Epidiolex) | $3,746 |
+| Average cost, vigabatrin | $14,236 |
 
 Clobazam prescriptions fell 34 percent between the first and second quarters of 2024. We
 first read that as a shortage, and we were wrong. We checked both national shortage trackers
@@ -51,8 +51,8 @@ have asked for them.
 
 ## What a Minnesota family actually pays
 
-Medicaid prices are not what a working family sees. In September and October 2026 we pulled the federal
-drug pricing file, checked which seizure medicines have a generic, priced the twelve most-enrolled Minnesota
+Medicaid prices are not what a working family sees. From September to December 2026 we pulled the federal
+drug pricing file, checked which seizure medicines have a generic, priced nine of the most-enrolled Minnesota
 individual-market insurance plans, and read the state's own claims data. Four things stand out.
 
 Six seizure medicines have no generic version: Epidiolex, Fintepla, Xcopri, Ztalmy,
@@ -134,19 +134,21 @@ The state's own employee health plan sits above the proposed cap. The State Empl
 *Minnesota Management and Budget, response to Commerce on cost-sharing limitations for epilepsy medications and supplies, December 2025, released to EDAN on November 20, 2026 under the Data Practices Act.*
 
 Sources: Minnesota Department of Health (All Payer Claims Database and prescription drug price
-transparency reports); CMS National Average Drug Acquisition Cost; FDA Orange Book; 2026 plan
-benefit summaries and formularies from HealthPartners, Medica, UCare and Blue Plus (Blue Cross and Blue Shield of Minnesota); plan enrollment from the CMS rate review file for 2026.
+transparency reports); CMS National Average Drug Acquisition Cost; FDA Orange Book; 2027 plan
+benefit summaries and formularies from HealthPartners, Medica and Blue Plus (Blue Cross and Blue Shield of Minnesota); plan enrollment from the CMS rate review file for 2027.
 
 ## Explore: what a $25 cap would change, plan by plan
 
-We read the 2026 benefit summary and drug list of twelve Minnesota plans, the three with the most members at each of the four largest individual-market carriers, and priced the twenty
+We read the 2027 benefit summary and drug list of nine Minnesota plans, the three with the most members at each of HealthPartners, Medica and Blue Plus, and priced the twenty
 seizure medicines most prescribed to commercially insured Minnesotans against each, along with
-five costly brands. Together they held about 30 percent of the people in that market. Pick a
-medicine to see what a member pays today and what the cap would leave. For the common generics
-the cap changes little, because most plans already charge $25 or less. The brand drugs split
-two ways: on some plans the cap takes hundreds of dollars off the
-month, and on others the drug is missing from the plan's list, where a cap on cost sharing
-does not reach it.
+five costly brands. UCare's individual plans end after 2026. Pick a
+medicine to see what a member pays and what the cap would leave.
+
+At mid-year, after the deductible, the cap lowers the cost in 20 of the 225 plan and medicine
+pairings. In 139 the member already pays $25 or less, and in 66 the medicine is not on the
+plan's drug list, where a cap on cost sharing does not reach it. Three of the nine plans cover
+Epidiolex, all from Blue Plus. On two of them it costs $360 or $675 a month, and the cap would
+bring that to $25.
 
 <iframe src="../../sims/cap-calculator/main.html" class="microsim" width="100%" height="1500" title="What a $25 cap would change, plan by plan" loading="lazy"></iframe>
 

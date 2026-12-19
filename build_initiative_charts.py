@@ -90,13 +90,13 @@ TREND = ["lamotrigine", "topiramate", "levetiracetam", "valproate", "oxcarbazepi
          "carbamazepine", "lacosamide", "zonisamide"]
 SDUD_NOTE = ("Source: CMS State Drug Utilization Data, Minnesota, fee-for-service and managed care. "
              "CMS withholds any count under 11, so totals run slightly low.")
-PART = "first months only"
+PART = "January to June only"
 
 def rx_trend_spec(years, part, rx):
     """rx: {drug: {year: prescriptions}}; part: index in years of the first part year, or None."""
     late = lambda i: part is not None and i >= part
-    return {"type": "lines", "title": "Minnesota Medicaid antiseizure prescriptions, by drug, 2019 to early 2026",
-            "sub": "Press a drug's name to show or hide it. 2026 is the first months of the year only, so its line is dashed and its points are hollow.",
+    return {"type": "lines", "title": "Minnesota Medicaid antiseizure prescriptions, by drug, 2019 to June 2026",
+            "sub": "Press a drug's name to show or hide it. 2026 covers January to June only, so its line is dashed and its points are hollow.",
             "yTitle": "Prescriptions per year", "toggle": True, "x": years, "partial": part, "partLabel": PART,
             "series": [{"name": m, "on": k < 6,
                         "values": [None if rx[m].get(y) is None else round(rx[m][y], -2) if late(i) else round(rx[m][y])
@@ -110,10 +110,10 @@ def spend_trend_spec(years, part, spend):
     for i, y in enumerate(years):
         m, late = round(spend[y] / 1e6), part is not None and i >= part
         cols.append({"label": str(y), "value": m, "text": f"${m}M", **({"part": True} if late else {}),
-                     "tip": [[f"${m} million", "reimbursed in the first months of the year" if late else "reimbursed"]]})
+                     "tip": [[f"${m} million", "reimbursed, January to June" if late else "reimbursed"]]})
     return {"type": "columns", "title": "Total reimbursed, all antiseizure medicines", "yTitle": "Millions of dollars",
             "partLabel": PART, "cols": cols, "head": ["Year", "Reimbursed"],
-            "note": SDUD_NOTE + " The hatched 2026 column is the first months of the year only."}
+            "note": SDUD_NOTE + " The hatched 2026 column covers January to June only."}
 
 BRAND_ONLY = {"cannabidiol": "Epidiolex", "fenfluramine": "Fintepla", "cenobamate": "Xcopri",
               "ganaxolone": "Ztalmy", "stiripentol": "Diacomit", "rescue_midazolam": "nasal midazolam"}

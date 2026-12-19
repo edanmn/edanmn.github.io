@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build the searchable legislative district table.
 Reads ../data/mn_legislative_district_profiles.csv and ../data/mn_legislative_district_schools.csv
-(built by ../build_legislative_profiles.py), writes docs/legislative-districts/."""
+(built by ../build_legislative_profiles.py), plus ../data/mn_school_sites_by_legislative_district.csv
+(../build_school_sites.py) and ../data/mn_legislature_elected_2026.json (certified results of the
+November 3, 2026 election, Minnesota Secretary of State). Writes docs/legislative-districts/."""
 import csv, html, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -54,12 +56,13 @@ PAGE = """<!doctype html>
   td{display:block;border:0;padding:1px 6px;text-align:left!important}
   td:first-child{font-weight:600;font-size:.95rem}
   td:nth-child(n+2)::before{color:var(--muted)}
-  td:nth-child(2)::before{content:"Member, 2025-26: "}
+  td:nth-child(2)::before{content:"Member, 2027-28: "}
   td:nth-child(3)::before{content:"Residents with epilepsy (estimate): "}
   td:nth-child(4)::before{content:"Under 18 (estimate): "}
   td:nth-child(5)::before{content:"School districts posting a seizure plan: "}
-  td:nth-child(6)::before{content:"Nearest child neurologist (average): "}
-  td:nth-child(7)::before{content:"Ambulance, 9 in 10 calls: "}
+  td:nth-child(6)::before{content:"School sites: "}
+  td:nth-child(7)::before{content:"Nearest child neurologist (average): "}
+  td:nth-child(8)::before{content:"Ambulance, 9 in 10 calls: "}
  }
 </style></head>
 <body><div class="wrap">
@@ -69,10 +72,11 @@ PAGE = """<!doctype html>
 </div>
 <p class="muted" id="cnt"></p>
 <table><thead><tr>
-  <th data-k="sort">District</th><th data-k="member">Member, 2025-26</th>
+  <th data-k="sort">District</th><th data-k="member">Member, 2027-28</th>
   <th class="r" data-k="total">Residents with epilepsy <span style="font-weight:400">(estimate)</span></th>
   <th class="r" data-k="kids">Under 18 <span style="font-weight:400">(estimate)</span></th>
   <th data-k="pct">School districts posting a seizure plan</th>
+  <th class="r" data-k="sites">School sites</th>
   <th class="r" data-k="neuro">Nearest child neurologist <span style="font-weight:400">(average)</span></th>
   <th class="r" data-k="ems">Ambulance, 9 in 10 calls</th>
 </tr></thead><tbody id="tb"></tbody></table>
@@ -91,6 +95,7 @@ function draw(){
     <td class="r">about ${d.total.toLocaleString()}</td><td class="r">about ${d.kids}</td>
     <td><b>${d.post} of ${d.n}</b> <span class="muted">covering ${Math.round(d.pct)}% of residents</span>
       <details><summary>School districts</summary><ul>${d.sd.map(s=>`<li>${esc(s[0])}, ${s[1]}%: <span class="${s[2]?"ok":"no"}">${s[2]?"plan posted":"no plan posted"}</span></li>`).join("")}</ul></details></td>
+    <td class="r">${d.sites}<div class="muted">${d.dsite} district, ${d.csite} charter, ${d.nsite} nonpublic</div></td>
     <td class="r">${d.neuro<10?d.neuro.toFixed(1):Math.round(d.neuro)} mi</td><td class="r">${Math.round(d.ems)} min</td></tr>`).join("");
   document.querySelectorAll("th").forEach(th=>{if(th.dataset.k===key)th.setAttribute("aria-sort",dir>0?"ascending":"descending");else th.removeAttribute("aria-sort");});
 }
@@ -117,20 +122,27 @@ def main():
     by = {}
     for s in sch:
         by.setdefault((s["chamber"], s["district"]), []).append(s)
+    sites = {(r["chamber"], r["district"]): r for r in csv.DictReader(
+        open(os.path.join(DATA, "mn_school_sites_by_legislative_district.csv"), encoding="utf-8"))}
+    elected = json.load(open(os.path.join(DATA, "mn_legislature_elected_2026.json"), encoding="utf-8"))
     data = []
     for p in prof:
+        site = sites[(p["chamber"], p["district"])]
+        member, party = elected[p["chamber"] + " " + p["district"]]
         sds = [s for s in by[(p["chamber"], p["district"])] if float(s["share_of_legislative_district_pct"]) >= 1]
         counties = ", ".join(c.split(" (")[0] for c in p["counties"].split("; "))
         data.append({
             "chamber": p["chamber"], "district": p["district"],
             "sort": ("0" if p["chamber"] == "House" else "1") + p["district"],
-            "member": p["member_2025_26"], "party": p["party"], "counties": counties,
+            "member": member, "party": party, "counties": counties,
+            "sites": int(site["all_sites"]), "dsite": int(site["district_school_sites"]),
+            "csite": int(site["charter_sites"]), "nsite": int(site["nonpublic_sites"]),
             "total": int(p["est_total_rounded"]), "kids": int(p["est_children_under18_active_epilepsy"]),
             "post": int(p["school_districts_1pct_posting_plan"]), "n": int(p["school_districts_1pct_or_more"]),
             "pct": float(p["pct_residents_in_district_posting_plan"]),
             "neuro": float(p["avg_miles_child_neurologist"]), "ems": float(p["avg_ems_p90_min"]),
             "sd": [[s["school_district"], round(float(s["share_of_legislative_district_pct"])), s["plan_posted"] == "yes"] for s in sds],
-            "hay": " ".join([p["chamber"], p["district"], p["district"].lstrip("0"), p["member_2025_26"], counties]
+            "hay": " ".join([p["chamber"], p["district"], p["district"].lstrip("0"), member, counties]
                             + [s["school_district"] for s in sds]).lower(),
         })
     page = PAGE.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
