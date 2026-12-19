@@ -39,6 +39,28 @@ have epilepsy, and no Minnesota law requires their school to have a seizure plan
 The full method, the charts, the county map and the reliability check are in
 [The Audit: Mapping the Gaps](../chapters/05-the-data-case-study/index.md).
 
+## How other states compare
+
+We read the school seizure laws of 28 states, Minnesota among them, in December 2026. There
+may be other states we missed. "No" means the sections we read did not contain the provision.
+State regulations were not searched.
+
+| Provision | States, of 28 | Minnesota |
+|---|---:|---|
+| Seizure action plan required | 26 | Yes |
+| Training for all staff who work with students | 8 | No |
+| Seizure education for students | 1 | No |
+| Law covers nonpublic schools | 6 | No |
+| Reporting or compliance check | 1 | No |
+
+In Minnesota, staff other than the named nurse or designated person are given self-study
+materials, and no training is required of them.
+
+- All staff training: [Arkansas](https://www.arkleg.state.ar.us/Bills/FTPDocument?path=%2FBills%2F2023R%2FPublic%2FHB1315.pdf), [Illinois](https://www.ilga.gov/ftp/ILCS/Ch%200105/Act%200150/010501500K25.html), [Iowa](https://www.legis.iowa.gov/docs/code/2026/280.13F.pdf), [Maryland](https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ged&section=7-450&enactments=false), [Missouri](https://revisor.mo.gov/main/OneSection.aspx?section=167.625), [New Jersey](https://pub.njleg.gov/bills/2018/PL19/290_.PDF), [Texas](https://tcss.legis.texas.gov/resources/ED/htm/ED.38.htm), [Virginia](https://law.lis.virginia.gov/vacode/title22.1/chapter14/section22.1-274.6/).
+- Nonpublic schools covered: [Arkansas](https://www.arkleg.state.ar.us/Bills/FTPDocument?path=%2FBills%2F2023R%2FPublic%2FHB1315.pdf), [Illinois](https://www.ilga.gov/ftp/ILCS/Ch%200105/Act%200150/010501500K25.html), [Iowa](https://www.legis.iowa.gov/docs/code/2026/280.13F.pdf), [Kentucky](https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48030), [Nebraska](https://nebraskalegislature.gov/laws/statutes.php?statute=79-3203), [Ohio](https://codes.ohio.gov/ohio-revised-code/section-3313.7117).
+- Student education: [Arkansas](https://www.arkleg.state.ar.us/Bills/FTPDocument?path=%2FBills%2F2023R%2FPublic%2FHB1315.pdf).
+- Reporting: [Alabama](https://alaleg.gov/code-of-alabama?section=16-30C-2), which requires a posted list of trained medication assistants. It is not an audit.
+
 ## What a statewide rule would reach
 
 | Measure | Count |
